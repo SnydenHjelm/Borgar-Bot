@@ -7,8 +7,12 @@ const client = new Client({
     intents: ["Guilds", "GuildMessages", "DirectMessages"]
 });
 
-client.once("ready", () => {
+client.once("ready", async () => {
     console.log("borgar bot ready");
+
+    for (const guild of client.guilds.cache.values()) {
+        await deployCommands({ guildId: guild.id });
+    }
 })
 
 client.on("guildCreate", async (guild) => {
@@ -16,13 +20,15 @@ client.on("guildCreate", async (guild) => {
 })
 
 client.on("interactionCreate", async (interaction) => {
-  if (!interaction.isCommand()) {
-    return;
-  }
-  const { commandName } = interaction;
-  if (commands[commandName as keyof typeof commands]) {
-    commands[commandName as keyof typeof commands].execute(interaction);
-  }
+    if (!interaction.isCommand()) return;
+
+    const { commandName } = interaction;
+
+    const command = commands[commandName as keyof typeof commands];
+
+    if (command) {
+        await command.execute(interaction);
+    }
 });
 
 client.login(config.DISCORD_TOKEN);
