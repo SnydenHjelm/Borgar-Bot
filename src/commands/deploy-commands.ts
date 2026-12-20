@@ -23,6 +23,6 @@ export async function deployCommands({guildId}: DeployCommandsProps) {
 
         console.log("Successfully reloaded application (/) commands");
     } catch (e) {
-        console.log(e);
+        console.log("Failed to deploy commands:" + e);
     }
 }
