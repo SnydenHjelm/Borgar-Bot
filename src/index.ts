@@ -20,7 +20,7 @@ client.on("guildCreate", async (guild) => {
 })
 
 client.on("interactionCreate", async (interaction) => {
-    if (!interaction.isCommand()) return;
+    if (!interaction.isChatInputCommand()) return;
 
     const { commandName } = interaction;
 
